@@ -7,48 +7,86 @@
         <link rel="stylesheet" href="kalkulacka.css">
     </head>
     <body>
-        <main class="calculator">
-            <input id="display" value="0" readonly>
+        <div class="site-content">
+            <main class="calculator">
+                <input id="display" value="0" readonly>
 
-            <table>
-                <tr>
-                    <td><button onclick="percent()">%</button></td>
-                    <td><button onclick="clearEntry()">CE</button></td>
-                    <td><button onclick="clearAll()">C</button></td>
-                    <td><button onclick="backspace()">⌫</button></td>
-                </tr>
-                <tr>
-                    <td><button onclick="reciprocal()">¹/x</button></td>
-                    <td><button onclick="square()">x²</button></td>
-                    <td><button onclick="squareRoot()">√x</button></td>
-                    <td><button onclick="operator('/')">÷</button></td>
-                </tr>
-                <tr>
-                    <td><button onclick="number('7')">7</button></td>
-                    <td><button onclick="number('8')">8</button></td>
-                    <td><button onclick="number('9')">9</button></td>
-                    <td><button onclick="operator('*')">×</button></td>
-                </tr>
-                <tr>
-                    <td><button onclick="number('4')">4</button></td>
-                    <td><button onclick="number('5')">5</button></td>
-                    <td><button onclick="number('6')">6</button></td>
-                    <td><button onclick="operator('-')">−</button></td>
-                </tr>
-                <tr>
-                    <td><button onclick="number('1')">1</button></td>
-                    <td><button onclick="number('2')">2</button></td>
-                    <td><button onclick="number('3')">3</button></td>
-                    <td><button onclick="operator('+')">+</button></td>
-                </tr>
-                <tr>
-                    <td><button onclick="changeSign()">+/−</button></td>
-                    <td><button onclick="number('0')">0</button></td>
-                    <td><button onclick="number('.')">,</button></td>
-                    <td><button onclick="equals()">=</button></td>
-                </tr>
-            </table>
-        </main>
+                <table>
+                    <tr>
+                        <td><button onclick="percent()">%</button></td>
+                        <td><button onclick="clearEntry()">CE</button></td>
+                        <td><button onclick="clearAll()">C</button></td>
+                        <td><button onclick="backspace()">⌫</button></td>
+                    </tr>
+                    <tr>
+                        <td><button onclick="reciprocal()">¹/x</button></td>
+                        <td><button onclick="square()">x²</button></td>
+                        <td><button onclick="squareRoot()">√x</button></td>
+                        <td><button onclick="operator('/')">÷</button></td>
+                    </tr>
+                    <tr>
+                        <td><button onclick="number('7')">7</button></td>
+                        <td><button onclick="number('8')">8</button></td>
+                        <td><button onclick="number('9')">9</button></td>
+                        <td><button onclick="operator('*')">×</button></td>
+                    </tr>
+                    <tr>
+                        <td><button onclick="number('4')">4</button></td>
+                        <td><button onclick="number('5')">5</button></td>
+                        <td><button onclick="number('6')">6</button></td>
+                        <td><button onclick="operator('-')">−</button></td>
+                    </tr>
+                    <tr>
+                        <td><button onclick="number('1')">1</button></td>
+                        <td><button onclick="number('2')">2</button></td>
+                        <td><button onclick="number('3')">3</button></td>
+                        <td><button onclick="operator('+')">+</button></td>
+                    </tr>
+                    <tr>
+                        <td><button onclick="changeSign()">+/−</button></td>
+                        <td><button onclick="number('0')">0</button></td>
+                        <td><button onclick="number('.')">,</button></td>
+                        <td><button onclick="equals()">=</button></td>
+                    </tr>
+                </table>
+            </main>
+
+            <section class="slot-area" aria-label="Slot machines">
+                <h1>SLOT MAYHEM</h1>
+                <div class="slot-grid">
+                    <article class="slot-machine">
+                        <h2>Machine 1</h2>
+                        <div class="slot-reels">
+                            <span class="reel">7</span><span class="reel">🍒</span><span class="reel">★</span>
+                        </div>
+                        <button class="spin-button" type="button">SPIN</button>
+                    </article>
+                    <article class="slot-machine">
+                        <h2>Machine 2</h2>
+                        <div class="slot-reels">
+                            <span class="reel">🍒</span><span class="reel">7</span><span class="reel">BAR</span>
+                        </div>
+                        <button class="spin-button" type="button">SPIN</button>
+                    </article>
+                    <article class="slot-machine">
+                        <h2>Machine 3</h2>
+                        <div class="slot-reels">
+                            <span class="reel">★</span><span class="reel">BAR</span><span class="reel">7</span>
+                        </div>
+                        <button class="spin-button" type="button">SPIN</button>
+                    </article>
+                    <article class="slot-machine">
+                        <h2>Machine 4</h2>
+                        <div class="slot-reels">
+                            <span class="reel">BAR</span><span class="reel">★</span><span class="reel">🍒</span>
+                        </div>
+                        <button class="spin-button" type="button">SPIN</button>
+                    </article>
+                </div>
+            </section>
+        </div>
+
+        <div class="win-overlay" id="winOverlay" aria-live="assertive"></div>
         <script src="kalkulacka.js"></script>
     </body>
 </html>

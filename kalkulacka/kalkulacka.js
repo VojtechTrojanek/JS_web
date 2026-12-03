@@ -181,7 +181,13 @@ document.body.style.animation =
     "s infinite " + randomDirection();
 
 setRainbow(document.querySelector(".calculator"));
+setRainbow(document.querySelector(".slot-area"));
 setRainbow(document.getElementById("display"));
+
+var slotMachines = document.querySelectorAll(".slot-machine");
+for (var i = 0; i < slotMachines.length; i++) {
+    setRainbow(slotMachines[i]);
+}
 
 var rainbowCells = document.querySelectorAll("td");
 for (var i = 0; i < rainbowCells.length; i++) {
@@ -231,3 +237,58 @@ document.querySelector(".calculator").addEventListener("click", function (event)
         }
     }
 });
+
+var slotSymbols = ["7", "🍒", "★", "BAR", "💎"];
+
+function showMaxWin() {
+    var overlay = document.getElementById("winOverlay");
+    var colors = ["#ff1744", "#ff9100", "#ffea00", "#00e676", "#00e5ff", "#d500f9"];
+    overlay.textContent = "";
+
+    for (var i = 0; i < 30; i++) {
+        var message = document.createElement("span");
+        message.textContent = "MAX WIN";
+        message.style.color = colors[i % colors.length];
+        message.style.animationDelay = "-" + (Math.random() * 0.3).toFixed(2) + "s";
+        overlay.appendChild(message);
+    }
+
+    overlay.classList.add("show");
+}
+
+function spinMachine(machine) {
+    var button = machine.querySelector(".spin-button");
+    var reels = machine.querySelectorAll(".reel");
+    var overlay = document.getElementById("winOverlay");
+
+    button.disabled = true;
+    machine.classList.remove("win");
+    overlay.classList.remove("show");
+
+    for (let i = 0; i < reels.length; i++) {
+        let reel = reels[i];
+        let result = slotSymbols[Math.floor(Math.random() * slotSymbols.length)];
+
+        reel.classList.add("spinning");
+        setTimeout(function () {
+            reel.textContent = result;
+            reel.classList.remove("spinning");
+
+            if (i == reels.length - 1) {
+                button.disabled = false;
+                if (reels[0].textContent == "7" &&
+                    reels[1].textContent == "7" &&
+                    reels[2].textContent == "7") {
+                    machine.classList.add("win");
+                    showMaxWin();
+                }
+            }
+        }, 500 + i * 350);
+    }
+}
+
+for (let i = 0; i < slotMachines.length; i++) {
+    slotMachines[i].querySelector(".spin-button").addEventListener("click", function () {
+        spinMachine(slotMachines[i]);
+    });
+}
