@@ -3,9 +3,15 @@ var cislo = "0";
 var prvni = null;
 var znaminko = "";
 var nove = true;
+var unaryUsed = false;
 
 function ukaz() {
     display.value = cislo;
+}
+
+function format(x) {
+    if (!isFinite(x)) return "Error";
+    return String(Number(Number(x).toPrecision(15)));
 }
 
 function number(x) {
@@ -13,23 +19,31 @@ function number(x) {
     if (nove) {
         cislo = x == "." ? "0." : x;
         nove = false;
-    } else if (x != "." || cislo.indexOf(".") == -1) {
+    } else if (x == "." && cislo.indexOf(".") == -1) {
+        cislo += x;
+    } else if (x != "." && cislo == "0") {
+        cislo = x;
+    } else if (x != ".") {
         cislo += x;
     }
+    unaryUsed = false;
     ukaz();
 }
 
 function operator(x) {
-    if (prvni != null && !nove) {
-        cislo = String(spocitej());
-        ukaz();
-    } else if (prvni != null && nove) {
-        znaminko = x;
-        return;
+    if (prvni != null) {
+        if (!nove || unaryUsed) {
+            cislo = format(spocitej());
+            ukaz();
+        } else {
+            znaminko = x;
+            return;
+        }
     }
     prvni = Number(cislo);
     znaminko = x;
     nove = true;
+    unaryUsed = false;
 }
 
 function spocitej() {
@@ -46,11 +60,12 @@ function spocitej() {
 
 function equals() {
     if (prvni != null) {
-        cislo = String(spocitej());
+        cislo = format(spocitej());
         ukaz();
         prvni = null;
         znaminko = "";
         nove = true;
+        unaryUsed = false;
     }
 }
 
@@ -59,12 +74,14 @@ function clearAll() {
     prvni = null;
     znaminko = "";
     nove = true;
+    unaryUsed = false;
     ukaz();
 }
 
 function clearEntry() {
     cislo = "0";
     nove = true;
+    unaryUsed = false;
     ukaz();
 }
 
@@ -73,15 +90,18 @@ function changeSign() {
         cislo = cislo.charAt(0) == "-" ? cislo.substring(1) : "-" + cislo;
         ukaz();
     }
+    unaryUsed = true;
 }
 
 function percent() {
     if (prvni != null && (znaminko == "+" || znaminko == "-")) {
-        cislo = String(prvni * Number(cislo) / 100);
+        cislo = format(prvni * Number(cislo) / 100);
     } else {
-        cislo = String(Number(cislo) / 100);
+        cislo = format(Number(cislo) / 100);
     }
     ukaz();
+    nove = true;
+    unaryUsed = true;
 }
 
 function backspace() {
@@ -91,24 +111,28 @@ function backspace() {
         cislo = "0";
     }
     ukaz();
+    unaryUsed = false;
 }
 
 function reciprocal() {
-    cislo = Number(cislo) == 0 ? "Error" : String(1 / Number(cislo));
+    cislo = Number(cislo) == 0 ? "Error" : format(1 / Number(cislo));
     ukaz();
     nove = true;
+    unaryUsed = true;
 }
 
 function square() {
-    cislo = String(Number(cislo) * Number(cislo));
+    cislo = format(Number(cislo) * Number(cislo));
     ukaz();
     nove = true;
+    unaryUsed = true;
 }
 
 function squareRoot() {
-    cislo = Number(cislo) < 0 ? "Error" : String(Math.sqrt(Number(cislo)));
+    cislo = Number(cislo) < 0 ? "Error" : format(Math.sqrt(Number(cislo)));
     ukaz();
     nove = true;
+    unaryUsed = true;
 }
 
 document.onkeydown = function (event) {
