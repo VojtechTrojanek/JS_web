@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="cs">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Kalkulačka</title>
+        <link rel="stylesheet" href="kalkulacka.css">
+    </head>
+    <body>
+        <main class="calculator">
+            <input id="display" value="0" readonly>
+
+            <table>
+                <tr>
+                    <td><button onclick="percent()">%</button></td>
+                    <td><button onclick="clearEntry()">CE</button></td>
+                    <td><button onclick="clearAll()">C</button></td>
+                    <td><button onclick="backspace()">⌫</button></td>
+                </tr>
+                <tr>
+                    <td><button onclick="reciprocal()">¹/x</button></td>
+                    <td><button onclick="square()">x²</button></td>
+                    <td><button onclick="squareRoot()">√x</button></td>
+                    <td><button onclick="operator('/')">÷</button></td>
+                </tr>
+                <tr>
+                    <td><button onclick="number('7')">7</button></td>
+                    <td><button onclick="number('8')">8</button></td>
+                    <td><button onclick="number('9')">9</button></td>
+                    <td><button onclick="operator('*')">×</button></td>
+                </tr>
+                <tr>
+                    <td><button onclick="number('4')">4</button></td>
+                    <td><button onclick="number('5')">5</button></td>
+                    <td><button onclick="number('6')">6</button></td>
+                    <td><button onclick="operator('-')">−</button></td>
+                </tr>
+                <tr>
+                    <td><button onclick="number('1')">1</button></td>
+                    <td><button onclick="number('2')">2</button></td>
+                    <td><button onclick="number('3')">3</button></td>
+                    <td><button onclick="operator('+')">+</button></td>
+                </tr>
+                <tr>
+                    <td><button onclick="changeSign()">+/−</button></td>
+                    <td><button onclick="number('0')">0</button></td>
+                    <td><button onclick="number('.')">,</button></td>
+                    <td><button onclick="equals()">=</button></td>
+                </tr>
+            </table>
+        </main>
+        <script src="kalkulacka.js"></script>
+    </body>
+</html>
