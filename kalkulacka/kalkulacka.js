@@ -144,3 +144,90 @@ document.onkeydown = function (event) {
     if (event.key == "Escape") clearAll();
     if (event.key == "Backspace") backspace();
 };
+
+function randomDuration() {
+    return (1 + Math.random() * 5).toFixed(2);
+}
+
+function randomDirection() {
+    return Math.random() < 0.5 ? "normal" : "reverse";
+}
+
+function setRainbow(element) {
+    var colors = "#ff1744, #ff9100, #ffea00, #00e676, #00e5ff, #2979ff, #d500f9, #ff1744";
+    var flowTime = randomDuration();
+    var colorTime = randomDuration();
+    var flowDelay = -(Math.random() * flowTime).toFixed(2);
+    var colorDelay = -(Math.random() * colorTime).toFixed(2);
+
+    element.style.backgroundImage = "linear-gradient(90deg, " + colors + ")";
+    element.style.backgroundSize = "400% 100%";
+    element.style.animation =
+        "rainbow-flow " + flowTime + "s linear " + flowDelay + "s infinite " + randomDirection() +
+        ", rainbow-text " + colorTime + "s linear " + colorDelay + "s infinite " + randomDirection();
+
+    if (element.className == "calculator") {
+        element.style.animation += ", drunk-wobble 8s linear infinite";
+    }
+}
+
+document.body.style.setProperty("--wave-duration", randomDuration() + "s");
+document.body.style.setProperty("--wave-delay", -(Math.random() * 5).toFixed(2) + "s");
+document.body.style.setProperty("--wave-direction", randomDirection() == "normal" ? "alternate" : "alternate-reverse");
+document.body.style.animation =
+    "rainbow-flow " + randomDuration() + "s linear " + -(Math.random() * 5).toFixed(2) +
+    "s infinite " + randomDirection() +
+    ", rainbow-text " + randomDuration() + "s linear " + -(Math.random() * 5).toFixed(2) +
+    "s infinite " + randomDirection();
+
+setRainbow(document.querySelector(".calculator"));
+setRainbow(document.getElementById("display"));
+
+var rainbowCells = document.querySelectorAll("td");
+for (var i = 0; i < rainbowCells.length; i++) {
+    setRainbow(rainbowCells[i]);
+}
+
+var rainbowButtons = document.querySelectorAll("button");
+for (var i = 0; i < rainbowButtons.length; i++) {
+    setRainbow(rainbowButtons[i]);
+}
+
+document.querySelector(".calculator").addEventListener("click", function (event) {
+    if (event.target.closest("button")) {
+        var usedColors = [];
+
+        function randomColor() {
+            var color;
+            do {
+                color = "#" + ("000000" + Math.floor(Math.random() * 16777216).toString(16)).slice(-6);
+            } while (usedColors.indexOf(color) != -1);
+            usedColors.push(color);
+            return color;
+        }
+
+        document.body.style.backgroundColor = randomColor();
+        document.body.style.color = randomColor();
+
+        var calculator = document.querySelector(".calculator");
+        calculator.style.backgroundColor = randomColor();
+        calculator.style.borderColor = randomColor();
+        calculator.style.color = randomColor();
+
+        var display = document.getElementById("display");
+        display.style.backgroundColor = randomColor();
+        display.style.color = randomColor();
+
+        var cells = document.querySelectorAll("td");
+        for (var i = 0; i < cells.length; i++) {
+            cells[i].style.backgroundColor = randomColor();
+        }
+
+        var buttons = document.querySelectorAll("button");
+        for (var i = 0; i < buttons.length; i++) {
+            buttons[i].style.backgroundColor = randomColor();
+            buttons[i].style.color = randomColor();
+            buttons[i].style.border = "2px solid " + randomColor();
+        }
+    }
+});
